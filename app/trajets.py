@@ -129,7 +129,11 @@ def vue(t, u):
     c = db.utilisateurs.find_one({"_id": t["conducteur_id"]})
     mienne = db.reservations.find_one({"trajet_id": t["_id"], "passager_id": u["_id"]}, sort=[("date", -1)])
     pos = cache("get", f"enligne:{t['conducteur_id']}") if t["statut"] == "en_cours" else None
-    return {**js(t), "conducteur": public(c), "distance_km": km(*coords(t["depart"]), *coords(t["arrivee"])),
+    conducteur = public(c)
+    # immatriculation visible seulement par le conducteur et ses passagers
+    if t["conducteur_id"] == u["_id"] or (mienne and mienne["statut"] in ACTIVES):
+        conducteur["vehicule"]["immatriculation"] = c["vehicule"]["immatriculation"]
+    return {**js(t), "conducteur": conducteur, "distance_km": km(*coords(t["depart"]), *coords(t["arrivee"])),
             "ma_reservation": js(mienne), "est_conducteur": t["conducteur_id"] == u["_id"],
             "position": [float(x) for x in pos.split(",")] if pos else None}
 

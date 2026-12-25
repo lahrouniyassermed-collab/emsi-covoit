@@ -104,4 +104,7 @@ def public(u):
     """Ce qu'un autre etudiant a le droit de voir."""
     return {"id": str(u["_id"]), "nom": u.get("nom", ""), "photo": u.get("photo", ""), "genre": u.get("genre", ""),
             "note": round(u["note_total"] / u["note_nb"], 1) if u.get("note_nb") else None,
-            "nb_avis": u.get("note_nb", 0), "vehicule": u.get("vehicule")}
+            "nb_avis": u.get("note_nb", 0),
+            # jamais le permis ni l'immatriculation dans la vue publique
+            "vehicule": {k: v for k, v in u["vehicule"].items() if k in ("marque", "modele", "couleur")}
+            if u.get("vehicule") else None}

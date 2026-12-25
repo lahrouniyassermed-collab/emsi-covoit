@@ -100,6 +100,10 @@ assert api("/admin/annonces", token=adm)
 api(f"/annonces/{a2}/annuler", {}, pas)
 assert api("/portefeuille", token=pas)["solde"] == 85
 
+# confidentialite : ni permis ni immatriculation pour un etudiant sans reservation
+assert not {"permis", "immatriculation"} & set(api(f"/etudiants/{cid}", token=autre)["vehicule"])
+assert "immatriculation" not in api(f"/trajets/{tid}", token=autre)["conducteur"]["vehicule"]
+
 # lieux, recents, notifications, signalement, mot de passe oublie
 api("/moi/lieux", {"nom": "Maison", "adresse": "Agdal", "lat": 34.0, "lon": -6.85}, pas)
 api("/moi/lieux/Maison", token=pas, methode="DELETE")
