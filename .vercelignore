@@ -1,0 +1,10 @@
+.env
+.venv
+__pycache__
+tests
+.env.local.sh
+.env.cloud
+.env.example
+mettre_en_ligne.sh
+Dockerfile
+docker-compose.yml

@@ -1,0 +1,10 @@
+.env
+__pycache__/
+.venv/
+.vercel
+.env.local.sh
+.env.cloud
+
+.vercel
+.env*
+!.env.example

@@ -1,0 +1,10 @@
+# Redis : donnees temporaires de l'application (redis-cli -u "<REDIS_URL>")
+GEOADD conducteurs -6.8465 34.0040 etudiant1           # position d'un conducteur
+GEORADIUS conducteurs -6.84 34.00 5 km                 # conducteurs a moins de 5 km
+SETEX enligne:etudiant1 90 "34.0040,-6.8465"           # conducteur en ligne (expire seul)
+SETEX code:x@emsi-edu.ma 900 1234                      # code mot de passe oublie, 15 min
+INCR essais:x@emsi-edu.ma                              # limite des tentatives de connexion
+EXPIRE essais:x@emsi-edu.ma 900
+LPUSH recents:etudiant1 '{"nom":"EMSI Agdal 1"}'       # adresses recentes
+LTRIM recents:etudiant1 0 7
+KEYS code:*                                            # codes visibles par l'administrateur
